@@ -1,3 +1,4 @@
+import { FiveSenses } from '../components/five-senses/five-senses';
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
@@ -7,7 +8,7 @@ import { ToastStore } from '../../../shared/application/toast.store';
 import { MoodLevel, moodInfo } from '../../../shared/domain/mood';
 import { apiErrorMessage } from '../../../shared/infrastructure/api-error';
 import { MoodPicker } from '../../../shared/presentation/mood-picker/mood-picker';
-import { CalmSession, CalmingResource, lookOf } from '../../domain/model/calm';
+import { CalmSession, CalmingResource, lookOf, CalmEffectiveness } from '../../domain/model/calm';
 import { CalmApi } from '../../infrastructure/calm-api';
 import { DeviceAudioPlayer } from '../../infrastructure/device-audio-player';
 import { BreathingBalloon } from '../components/breathing-balloon/breathing-balloon';
@@ -23,7 +24,7 @@ import { ServerTextPipe } from '../../../shared/presentation/server-text.pipe';
  */
 @Component({
   selector: 'app-calm-player',
-  imports: [RouterLink, StimulusStage, BreathingBalloon, CalmCanvas, MoodPicker, TranslatePipe, ServerTextPipe],
+  imports: [RouterLink, StimulusStage, BreathingBalloon, FiveSenses, CalmCanvas, MoodPicker, TranslatePipe, ServerTextPipe],
   templateUrl: './calm-player.html',
   styleUrl: './calm-player.css',
 })
@@ -43,12 +44,17 @@ export class CalmPlayer implements OnInit, OnDestroy {
   protected readonly resource = signal<CalmingResource | null>(null);
   protected readonly session = signal<CalmSession | null>(null);
   protected readonly remaining = signal(0);
-  protected readonly phase = signal<'playing' | 'ask' | 'done'>('playing');
+  protected readonly phase = signal<'playing' | 'rate' | 'ask' | 'done'>('playing');
   protected readonly needsAudioTap = signal(false);
   protected readonly showControls = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly lookOf = lookOf;
   protected readonly durations = [2, 5, 10];
+  protected readonly effects: { value: CalmEffectiveness; emoji: string }[] = [
+    { value: 'HELPED', emoji: '👍' },
+    { value: 'SOMEWHAT', emoji: '🤏' },
+    { value: 'NOT_HELPED', emoji: '👎' },
+  ];
 
   protected readonly kidMode = computed(() => this.modo() === 'nino');
   protected readonly paused = computed(() => this.session()?.status === 'PAUSED');
@@ -174,10 +180,26 @@ export class CalmPlayer implements OnInit, OnDestroy {
     this.api.finish(session.id).subscribe({
       next: (finished) => {
         this.session.set(finished);
-        this.phase.set('ask');
+        this.phase.set('rate');
       },
       error: () => this.phase.set('ask'),
     });
+  }
+
+  rate(effectiveness: CalmEffectiveness): void {
+    const session = this.session();
+    if (!session) return;
+    this.api.rate(session.id, effectiveness).subscribe({
+      next: () => this.phase.set('ask'),
+      error: (error) => {
+        this.toast.error(apiErrorMessage(error));
+        this.phase.set('ask');
+      },
+    });
+  }
+
+  breathingStart(code: string): string {
+    return code === 'SQUARE_BREATHING' ? 'square' : code === 'GENTLE_BREATHING' ? 'gentle' : 'balloon';
   }
 
   answer(level: MoodLevel): void {

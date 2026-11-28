@@ -29,5 +29,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   `,
 })
 export class Help {
-  protected readonly topics = ['sos', 'network', 'professional', 'answers', 'kidMode', 'archive'];
+  protected readonly topics = ['sos', 'network', 'professional', 'answers', 'kidMode', 'drawings', 'archive'];
 }

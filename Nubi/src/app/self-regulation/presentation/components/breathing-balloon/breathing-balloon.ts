@@ -108,6 +108,8 @@ interface Pattern {
 export class BreathingBalloon implements OnInit, OnDestroy {
   private readonly i18n = inject(I18nStore);
   readonly kid = input(false);
+  /** Patrón con el que empieza: 'balloon', 'square' o 'gentle'. */
+  readonly start = input('balloon');
   readonly paused = input(false);
 
   protected readonly patterns: Pattern[] = [
@@ -132,6 +134,7 @@ export class BreathingBalloon implements OnInit, OnDestroy {
   );
 
   ngOnInit(): void {
+    this.pattern.set(this.patterns.find((option) => option.id === this.start()) ?? this.patterns[0]);
     this.restart();
   }
 

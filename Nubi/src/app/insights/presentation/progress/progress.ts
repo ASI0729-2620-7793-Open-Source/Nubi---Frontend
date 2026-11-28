@@ -1,3 +1,4 @@
+import { ServerTextPipe } from '../../../shared/presentation/server-text.pipe';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChildStore } from '../../../profile/application/child.store';
@@ -29,7 +30,7 @@ import { I18nStore } from '../../../shared/application/i18n.store';
  */
 @Component({
   selector: 'app-progress',
-  imports: [RouterLink, DayBars, MoodTrend, TranslatePipe],
+  imports: [RouterLink, DayBars, MoodTrend, TranslatePipe, ServerTextPipe],
   templateUrl: './progress.html',
   styleUrl: './progress.css',
 })
@@ -58,6 +59,21 @@ export class Progress implements OnInit {
     return value === null ? '—' : (value > 0 ? '−' : '') + Math.abs(value).toFixed(1);
   });
   protected readonly avgSos = computed(() => averageSosMinutes(this.rangeSos()));
+  /** Momentos de calma valorados en el periodo, agrupados por recurso. */
+  protected readonly helpful = computed(() => {
+    this.lang();
+    const totals = new Map<number, { rated: number; helped: number }>();
+    for (const session of this.rangeCalm()) {
+      if (session.resourceId === null || !session.effectiveness) continue;
+      const item = totals.get(session.resourceId) ?? { rated: 0, helped: 0 };
+      item.rated++;
+      if (session.effectiveness === 'HELPED') item.helped++;
+      totals.set(session.resourceId, item);
+    }
+    return [...totals]
+      .map(([id, item]) => ({ id, ...item, name: this.wellbeing.resources().find((r) => r.id === id)?.name ?? '' }))
+      .sort((a, b) => b.helped / b.rated - a.helped / a.rated || b.rated - a.rated);
+  });
   protected readonly fromSos = computed(() => this.rangeCalm().filter((s) => s.startedBySos).length);
   protected readonly calmShare = computed(() => {
     const total = this.rangeMoods().length;
