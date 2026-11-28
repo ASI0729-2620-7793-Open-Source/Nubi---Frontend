@@ -21,6 +21,7 @@
     <button type="button" [class.active]="tab() === 'sentidos'" (click)="tab.set('sentidos')"><span class="icon">hearing</span> {{ 'childProfile.sensibilidades' | translate }}</button>
     <button type="button" [class.active]="tab() === 'diagnostico'" (click)="tab.set('diagnostico')"><span class="icon">medical_information</span> {{ 'childProfile.diagnostico' | translate }}</button>
     <button type="button" [class.active]="tab() === 'red'" (click)="tab.set('red')"><span class="icon">diversity_1</span> {{ 'childProfile.suRed' | translate }}</button>
+    <button type="button" [class.active]="tab() === 'dibujos'" (click)="tab.set('dibujos')"><span class="icon">palette</span> {{ 'gallery.tab' | translate }}</button>
   </div>
 
   @switch (tab()) {
@@ -114,6 +115,10 @@
         </label>
         <div class="row"><span class="spacer"></span><button class="btn btn-primary" type="submit" [disabled]="saving()">{{ 'common.guardar' | translate }}</button></div>
       </form>
+    }
+
+    @case ('dibujos') {
+      <app-drawing-gallery [profileId]="child().id" />
     }
 
     @case ('red') {

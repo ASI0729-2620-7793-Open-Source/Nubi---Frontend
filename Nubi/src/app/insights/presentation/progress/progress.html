@@ -94,6 +94,21 @@
     </section>
   </div>
 
+  <section class="card">
+    <div class="card-head"><h2><span class="icon">thumb_up</span> {{ 'effect.title' | translate }}</h2></div>
+    @for (item of helpful(); track item.id) {
+      <div class="rank">
+        <span class="grow">
+          <strong>{{ item.name | serverText }}</strong>
+          <span class="bar"><span [style.width.%]="(item.helped / item.rated) * 100"></span></span>
+        </span>
+        <span class="muted small">{{ 'effect.ratio' | translate: { p0: item.helped, p1: item.rated } }}</span>
+      </div>
+    } @empty {
+      <p class="muted small">{{ 'effect.empty' | translate }}</p>
+    }
+  </section>
+
   <div class="grid grid-2">
     <section class="card">
       <div class="card-head"><h2><span class="icon">bolt</span> {{ 'progress.queDesencadenaSusCrisis' | translate }}</h2></div>

@@ -644,13 +644,23 @@
     },
     "default": {
       "kid": "Momento de calma"
+    },
+    "SQUARE_BREATHING": {
+      "kid": "Respira en cuadrado"
+    },
+    "GENTLE_BREATHING": {
+      "kid": "Respira despacito"
+    },
+    "FIVE_SENSES": {
+      "kid": "Mira a tu alrededor"
     }
   },
   "resourceTypes": {
     "VISUAL": "Visual",
     "AUDITORY": "Sonido",
     "GUIDED_BREATHING": "Respiración",
-    "DRAWING_CANVAS": "Dibujo"
+    "DRAWING_CANVAS": "Dibujo",
+    "GROUNDING": "Ejercicio"
   },
   "selection": {
     "PENDING_DELIVERY": "Por atender",
@@ -739,7 +749,8 @@
     "VISUAL": "Visuales",
     "AUDITORY": "Sonidos",
     "GUIDED_BREATHING": "Respiración",
-    "DRAWING_CANVAS": "Dibujo"
+    "DRAWING_CANVAS": "Dibujo",
+    "GROUNDING": "Ejercicios"
   },
   "breathing": {
     "balloon": "Globo (4-2-6)",
@@ -808,7 +819,11 @@
       "a": "El perfil deja de mostrarse en Nubi y puedes registrar a otro niño. Sus datos no se borran, pero desde la aplicación todavía no se puede restaurar."
     },
     "openNetwork": "Ver cuidadores y contactos",
-    "openSupport": "Ir a la Red de Apoyo"
+    "openSupport": "Ir a la Red de Apoyo",
+    "drawings": {
+      "q": "¿Cómo guardo un dibujo?",
+      "a": "En el Dibujo tranquilo, toca el botón de guardar. Los dibujos aparecen en Perfil, pestaña Sus dibujos, donde puedes descargarlos o borrarlos."
+    }
   },
   "arasaac": {
     "search": "Buscar la palabra en ARASAAC",
@@ -819,5 +834,41 @@
   "invitations": {
     "title": "Te invitaron a acompañar a {{p0}}",
     "accept": "Aceptar invitación"
+  },
+  "server": {
+    "respiracionCuadrada": "Respiración cuadrada",
+    "respiracionSuave": "Respiración suave",
+    "losCincoSentidos": "Los cinco sentidos"
+  },
+  "fiveSenses": {
+    "see": "cosas que puedes ver",
+    "touch": "cosas que puedes tocar",
+    "hear": "sonidos que puedes escuchar",
+    "smell": "olores que puedes sentir",
+    "taste": "sabor que notas",
+    "done": "Ya está",
+    "end": "Lo lograste",
+    "again": "Otra vez"
+  },
+  "effect": {
+    "question": "¿Te ayudó?",
+    "HELPED": "Sí",
+    "SOMEWHAT": "Un poco",
+    "NOT_HELPED": "No",
+    "title": "Cuánto le ayudó",
+    "ratio": "ayudó {{p0}} de {{p1}}",
+    "empty": "Al terminar un momento de calma, responde si ayudó y aquí verás qué le funciona mejor."
+  },
+  "gallery": {
+    "tab": "Sus dibujos",
+    "title": "Galería de dibujos",
+    "draw": "Dibujar",
+    "save": "Guardar en la galería",
+    "saved": "Dibujo guardado en su galería.",
+    "alt": "Dibujo guardado",
+    "download": "Descargar",
+    "remove": "Borrar",
+    "confirm": "¿Borrar este dibujo?",
+    "empty": "Todavía no hay dibujos. En el Dibujo tranquilo, toca el botón de guardar."
   }
 }
