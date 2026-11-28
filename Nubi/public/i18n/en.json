@@ -644,13 +644,23 @@
     },
     "default": {
       "kid": "Calm moment"
+    },
+    "SQUARE_BREATHING": {
+      "kid": "Breathe in a square"
+    },
+    "GENTLE_BREATHING": {
+      "kid": "Breathe slowly"
+    },
+    "FIVE_SENSES": {
+      "kid": "Look around you"
     }
   },
   "resourceTypes": {
     "VISUAL": "Visual",
     "AUDITORY": "Sound",
     "GUIDED_BREATHING": "Breathing",
-    "DRAWING_CANVAS": "Drawing"
+    "DRAWING_CANVAS": "Drawing",
+    "GROUNDING": "Exercise"
   },
   "selection": {
     "PENDING_DELIVERY": "To attend",
@@ -739,7 +749,8 @@
     "VISUAL": "Visual",
     "AUDITORY": "Sounds",
     "GUIDED_BREATHING": "Breathing",
-    "DRAWING_CANVAS": "Drawing"
+    "DRAWING_CANVAS": "Drawing",
+    "GROUNDING": "Exercises"
   },
   "breathing": {
     "balloon": "Balloon (4-2-6)",
@@ -834,7 +845,10 @@
     "dormir": "Sleep",
     "cuidarElEntornoSensorial": "Take care of the sensory environment",
     "facilitarLaComunicacionDuranteLaCrisis": "Make communication easier during the crisis",
-    "mantenerRutinasYAnticiparCambios": "Keep routines and anticipate changes"
+    "mantenerRutinasYAnticiparCambios": "Keep routines and anticipate changes",
+    "respiracionCuadrada": "Square breathing",
+    "respiracionSuave": "Gentle breathing",
+    "losCincoSentidos": "The five senses"
   },
   "waking": {
     "title": "Waking Nubi up…",
@@ -881,7 +895,11 @@
       "a": "The profile no longer appears in Nubi and you can register another child. Its data is not deleted, but it cannot be restored from the app yet."
     },
     "openNetwork": "See caregivers and contacts",
-    "openSupport": "Go to the Support Network"
+    "openSupport": "Go to the Support Network",
+    "drawings": {
+      "q": "How do I save a drawing?",
+      "a": "In Calm drawing, tap the save button. Drawings appear in Profile, Drawings tab, where you can download or delete them."
+    }
   },
   "arasaac": {
     "search": "Search the word in ARASAAC",
@@ -892,5 +910,36 @@
   "invitations": {
     "title": "You were invited to care for {{p0}}",
     "accept": "Accept invitation"
+  },
+  "fiveSenses": {
+    "see": "things you can see",
+    "touch": "things you can touch",
+    "hear": "sounds you can hear",
+    "smell": "smells you can notice",
+    "taste": "taste you notice",
+    "done": "Done",
+    "end": "You did it",
+    "again": "Again"
+  },
+  "effect": {
+    "question": "Did it help?",
+    "HELPED": "Yes",
+    "SOMEWHAT": "A little",
+    "NOT_HELPED": "No",
+    "title": "How much it helped",
+    "ratio": "helped {{p0}} of {{p1}}",
+    "empty": "After a calm moment, answer whether it helped and you will see here what works best."
+  },
+  "gallery": {
+    "tab": "Drawings",
+    "title": "Drawing gallery",
+    "draw": "Draw",
+    "save": "Save to the gallery",
+    "saved": "Drawing saved to the gallery.",
+    "alt": "Saved drawing",
+    "download": "Download",
+    "remove": "Delete",
+    "confirm": "Delete this drawing?",
+    "empty": "No drawings yet. In Calm drawing, tap the save button."
   }
 }

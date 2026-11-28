@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE } from '../../shared/infrastructure/api-base';
-import { CalmSession, CalmingResource, FavoriteResource } from '../domain/model/calm';
+import { CalmEffectiveness, CalmSession, CalmingResource, Drawing, FavoriteResource } from '../domain/model/calm';
 
 /** /api/v1/calming-resources, /api/v1/calm-sessions y sus vistas por perfil. */
 @Injectable({ providedIn: 'root' })
@@ -69,6 +69,22 @@ export class CalmApi {
 
   tick(sessionId: number, elapsedSeconds: number): Observable<CalmSession> {
     return this.http.post<CalmSession>(`${API_BASE}/calm-sessions/${sessionId}/timer/ticks`, { elapsedSeconds });
+  }
+
+  rate(sessionId: number, effectiveness: CalmEffectiveness): Observable<CalmSession> {
+    return this.http.put<CalmSession>(`${API_BASE}/calm-sessions/${sessionId}/effectiveness`, { effectiveness });
+  }
+
+  drawings(profileId: number): Observable<Drawing[]> {
+    return this.http.get<Drawing[]>(`${API_BASE}/profiles/${profileId}/drawings`);
+  }
+
+  saveDrawing(profileId: number, imageData: string): Observable<Drawing> {
+    return this.http.post<Drawing>(`${API_BASE}/profiles/${profileId}/drawings`, { imageData });
+  }
+
+  deleteDrawing(profileId: number, drawingId: number): Observable<unknown> {
+    return this.http.delete(`${API_BASE}/profiles/${profileId}/drawings/${drawingId}`);
   }
 
   finish(sessionId: number): Observable<CalmSession> {

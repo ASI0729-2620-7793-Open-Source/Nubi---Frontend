@@ -1,3 +1,4 @@
+import { DrawingGallery } from '../../../self-regulation/presentation/components/drawing-gallery/drawing-gallery';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,12 +23,12 @@ import { SensoryEditor } from '../components/sensory-editor/sensory-editor';
 import { TranslatePipe } from '@ngx-translate/core';
 import { t } from '../../../shared/infrastructure/i18n-bridge';
 
-type Tab = 'datos' | 'sentidos' | 'diagnostico' | 'red';
+type Tab = 'datos' | 'sentidos' | 'diagnostico' | 'red' | 'dibujos';
 
 /** Ficha del niño: datos, perfil sensorial, diagnóstico de autismo y su red de cuidado. */
 @Component({
   selector: 'app-child-profile',
-  imports: [FormsModule, SensoryEditor, TranslatePipe],
+  imports: [FormsModule, SensoryEditor, DrawingGallery, TranslatePipe],
   templateUrl: './child-profile.html',
   styleUrl: './child-profile.css',
 })
@@ -72,7 +73,7 @@ export class ChildProfilePage implements OnInit {
 
   ngOnInit(): void {
     const tab = this.tabParam();
-    if (tab === 'red' || tab === 'sentidos' || tab === 'diagnostico') this.tab.set(tab);
+    if (tab === 'red' || tab === 'sentidos' || tab === 'diagnostico' || tab === 'dibujos') this.tab.set(tab);
     this.reset();
   }
 

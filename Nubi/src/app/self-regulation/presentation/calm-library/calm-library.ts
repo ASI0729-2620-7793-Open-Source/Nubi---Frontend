@@ -63,6 +63,7 @@ export class CalmLibrary implements OnInit {
     withTexts({ id: 'AUDITORY' as const }, { label: 'filters.AUDITORY' }),
     withTexts({ id: 'GUIDED_BREATHING' as const }, { label: 'filters.GUIDED_BREATHING' }),
     withTexts({ id: 'DRAWING_CANVAS' as const }, { label: 'filters.DRAWING_CANVAS' }),
+    withTexts({ id: 'GROUNDING' as const }, { label: 'filters.GROUNDING' }),
   ];
 
   private get childId(): number {

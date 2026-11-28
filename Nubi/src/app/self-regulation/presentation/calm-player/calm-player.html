@@ -23,7 +23,12 @@
     <section class="stage-area">
       @switch (resource()?.type) {
         @case ('GUIDED_BREATHING') {
-          <div class="activity"><app-breathing-balloon [kid]="kidMode()" [paused]="paused()" /></div>
+          @if (resource(); as res) {
+            <div class="activity"><app-breathing-balloon [kid]="kidMode()" [paused]="paused()" [start]="breathingStart(res.code)" /></div>
+          }
+        }
+        @case ('GROUNDING') {
+          <div class="activity"><app-five-senses /></div>
         }
         @case ('DRAWING_CANVAS') {
           <div class="activity canvas"><app-calm-canvas /></div>
@@ -93,6 +98,17 @@
         </button>
       </div>
     </footer>
+  } @else if (phase() === 'rate') {
+    <div class="center ask">
+      <span class="big">🤔</span>
+      <h1>{{ 'effect.question' | translate }}</h1>
+      <div class="row wrap">
+        @for (option of effects; track option.value) {
+          <button class="btn btn-soft" type="button" (click)="rate(option.value)">{{ option.emoji }} {{ 'effect.' + option.value | translate }}</button>
+        }
+      </div>
+      <button class="btn btn-ghost" type="button" (click)="phase.set('ask')">{{ 'calmPlayer.saltar' | translate }}</button>
+    </div>
   } @else if (phase() === 'ask') {
     <div class="center ask">
       <span class="big">🌟</span>
