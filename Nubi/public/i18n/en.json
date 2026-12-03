@@ -317,7 +317,15 @@
     "ultimasCrisis": "Latest crises",
     "pasos": "{{p0}}/{{p1}} steps",
     "crearUnReportePara": "Create a report for their therapist",
-    "avgDuration": "lasting {{p0}} min on average"
+    "avgDuration": "lasting {{p0}} min on average",
+    "reporteDeProgreso": "Progress report",
+    "reporteUltimos": "Last {{p0}} days",
+    "reporteIncluye": "Includes mood, sensory experiences, activity frequency and record evolution, as charts ready to share.",
+    "generandoPdf": "Generating PDF…",
+    "descargarPdf": "Download PDF",
+    "compartirPorCorreo": "Share by email",
+    "correoParaCompartir": "Which email should we send the report to?",
+    "reporteEnviado": "Report sent to {{p0}}"
   },
   "routineEditor": {
     "rutinaVisual": "Visual routine",
@@ -390,7 +398,17 @@
     "yaTienesCuenta": "Already have an account?",
     "ingresa": "Sign in",
     "completaTuNombreY": "Enter your name and email.",
-    "laContrasenaDebeTener": "The password must be at least 6 characters long."
+    "laContrasenaDebeTener": "The password must be at least 6 characters long.",
+    "paso2De2": "Step 2 of 2",
+    "eligeTuPlan": "Choose your Nubi plan",
+    "eligeTuPlanHint": "Start for free and switch whenever you like.",
+    "planAMedida": "Priced on request: contact us to get a quote.",
+    "empezarGratis": "Start for free",
+    "empezarConPlan": "Start with this plan",
+    "guardando": "Saving your plan…",
+    "masTarde": "Choose my plan later",
+    "cambiarDespues": "You can change plans anytime from My plan.",
+    "ventasInstitucionales": "The Institutions plan is priced on request; contact us to get a quote."
   },
   "sosGuide": {
     "yaSeCalmo": "They calmed down",
@@ -511,14 +529,39 @@
     "offline": "We couldn't connect to Nubi. If it's the first time in a while, the server may take a minute to wake up: please try again.",
     "codes": {
       "iam_credentials_invalid": "The email or password is incorrect.",
+      "auth_token_invalid": "Your session expired. Sign out and sign in again.",
       "iam_email_duplicated": "An account with that email already exists.",
       "profile_single_child": "Your account already supports one child. Nubi allows a single profile per account.",
-      "routine_steps_limit": "The routine allows up to 20 steps so the child is not overwhelmed."
+      "routine_steps_limit": "The routine allows up to 20 steps so the child is not overwhelmed.",
+      "brevo_not_configured": "Email sending is not configured on the server.",
+      "report_pdf_failed": "We could not generate the PDF report.",
+      "report_email_failed": "We could not send the report by email.",
+      "report_pdf_unavailable": "The PDF service is not available right now.",
+      "invitation_notFound": "This invitation does not exist or was already used.",
+      "invitation_expired": "This invitation has expired; ask for it to be sent again.",
+      "invitation_email_mismatch": "This invitation is for a different email: sign in with that email to accept it."
     }
+  },
+  "affiliateRegistration": {
+    "procesando": "Processing your invitation…",
+    "aceptandoInvitacion": "We are linking your account to the profile.",
+    "listo": "Invitation accepted!",
+    "cuentaVinculada": "Your account is now linked to the profile. You can view its information.",
+    "ingresar": "Sign in",
+    "verPerfil": "View profile",
+    "error": "We could not accept the invitation",
+    "reintentar": "Try again",
+    "tokenFaltante": "The link does not include the invitation token. Use the full link from the email.",
+    "invitacionAceptada": "Invitation accepted",
+    "sinSesion": "Sign in to accept",
+    "sinSesionHint": "Sign in with the email that received this invitation (or create your account) to link your profile.",
+    "crearCuenta": "Create my account",
+    "cambiarCuenta": "Switch account"
   },
   "titles": {
     "signIn": "Sign in",
     "signUp": "Create account",
+    "affiliateRegistration": "Accept your invitation",
     "welcome": "Welcome",
     "home": "Home",
     "routine": "Visual routine",

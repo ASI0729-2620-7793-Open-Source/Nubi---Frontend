@@ -6,6 +6,10 @@ import { MOODS, moodInfo } from '../../../shared/domain/mood';
 import { DayBars } from '../../../shared/presentation/charts/day-bars';
 import { MoodTrend } from '../../../shared/presentation/charts/mood-trend';
 import { WellbeingStore } from '../../application/wellbeing.store';
+import { ReportApi } from '../../infrastructure/report-api';
+import { apiErrorMessage } from '../../../shared/infrastructure/api-error';
+import { ToastStore } from '../../../shared/application/toast.store';
+import { t } from '../../../shared/infrastructure/i18n-bridge';
 import {
   averageSosMinutes,
   calmMinutes,
@@ -37,6 +41,9 @@ export class Progress implements OnInit {
   protected readonly wellbeing = inject(WellbeingStore);
   private readonly lang = inject(I18nStore).lang;
   protected readonly childStore = inject(ChildStore);
+  private readonly reportApi = inject(ReportApi);
+  private readonly toast = inject(ToastStore);
+  protected readonly exporting = signal(false);
   protected readonly range = signal<7 | 14 | 30>(14);
   protected readonly moods = MOODS;
   protected readonly moodInfo = moodInfo;
@@ -76,6 +83,53 @@ export class Progress implements OnInit {
 
   ngOnInit(): void {
     this.wellbeing.load();
+  }
+
+  /** Descarga el reporte en PDF (Chart.js + Gotenberg) y lo guarda en el equipo. */
+  protected downloadPdf(): void {
+    const profileId = this.childStore.child()?.id;
+    if (!profileId) {
+      return;
+    }
+    this.exporting.set(true);
+    this.reportApi.download(profileId, this.range()).subscribe({
+      next: (blob) => {
+        this.exporting.set(false);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `reporte-nubi-${this.childStore.name().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`;
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+      error: (error) => {
+        this.exporting.set(false);
+        this.toast.error(apiErrorMessage(error));
+      },
+    });
+  }
+
+  /** Envía el mismo PDF por correo a la dirección que indique el cuidador. */
+  protected shareByEmail(): void {
+    const profileId = this.childStore.child()?.id;
+    if (!profileId) {
+      return;
+    }
+    const email = window.prompt(t('progress.correoParaCompartir'));
+    if (!email || !email.trim()) {
+      return;
+    }
+    this.exporting.set(true);
+    this.reportApi.share(profileId, { email: email.trim(), days: this.range() }).subscribe({
+      next: () => {
+        this.exporting.set(false);
+        this.toast.ok(t('progress.reporteEnviado', { p0: email.trim() }));
+      },
+      error: (error) => {
+        this.exporting.set(false);
+        this.toast.error(apiErrorMessage(error));
+      },
+    });
   }
 
   /** Arco del donut del ánimo. */

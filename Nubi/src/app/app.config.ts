@@ -14,6 +14,7 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 import { I18nStore } from './shared/application/i18n.store';
 import { accountHeaderInterceptor } from './shared/infrastructure/account-header.interceptor';
+import { authInterceptor } from './shared/infrastructure/auth.interceptor';
 import { TranslatedTitleStrategy } from './shared/presentation/translated-title-strategy';
 
 registerLocaleData(localeEs);
@@ -21,7 +22,7 @@ registerLocaleData(localeEs);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptors([accountHeaderInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor, accountHeaderInterceptor])),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     { provide: LOCALE_ID, useValue: 'es-PE' },
     // Traducciones en public/i18n/es.json y public/i18n/en.json; español por defecto

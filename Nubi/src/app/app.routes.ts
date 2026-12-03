@@ -28,6 +28,14 @@ export const routes: Routes = [
     loadComponent: () => import('./profile/presentation/onboarding/onboarding').then((m) => m.Onboarding),
   },
   {
+    // Registro de afiliado mediante token de invitación: el componente pide
+    // iniciar sesión si hace falta y vuelve a aceptar con el returnUrl.
+    path: 'afiliado/registro',
+    title: 'titles.affiliateRegistration',
+    loadComponent: () =>
+      import('./profile/presentation/affiliate-registration/affiliate-registration').then((m) => m.AffiliateRegistration),
+  },
+  {
     path: '',
     component: CaregiverShell,
     canActivate: [authGuard, childGuard],
@@ -73,6 +81,12 @@ export const routes: Routes = [
         path: 'plan',
         title: 'titles.plan',
         loadComponent: () => import('./profile/presentation/plan/plan').then((m) => m.Plan),
+      },
+      {
+        path: 'invitaciones/:profileId',
+        title: 'titles.invitations',
+        loadComponent: () =>
+          import('./profile/presentation/invitations/invitation-list').then((m) => m.InvitationList),
       },
     ],
   },

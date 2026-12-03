@@ -7,7 +7,7 @@ export type Gender = 'FEMALE' | 'MALE' | 'NON_BINARY' | 'PREFER_NOT_TO_SAY';
 export type CommunicativeNeed = 'PICTOGRAMS' | 'TEXT' | 'VOICE';
 export type SensitivityLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'VERY_HIGH';
 export type CaregiverRole = 'PRIMARY' | 'CAREGIVER' | 'THERAPIST';
-export type InvitationStatus = 'PENDING' | 'ACTIVE' | 'REVOKED';
+export type InvitationStatus = 'PENDING' | 'ACTIVE' | 'REVOKED' | 'EXPIRED';
 
 export interface SensoryProfile {
   auditory: SensitivityLevel;
@@ -115,6 +115,17 @@ export const PLAN_CATALOG: { plan: Subscription['plan']; key: 'standard' | 'prem
   { plan: 'FAMILY_PREMIUM', key: 'premium', featured: true },
   { plan: 'INSTITUTIONAL', key: 'institutions', featured: false },
 ];
+
+/** Invitación de cuidador listada por el backend (US-06). */
+export interface InvitationResponse {
+  profileId: number;
+  caregiverId: number;
+  childName: string;
+  role: string;
+  status: InvitationStatus;
+  invitedAt: string;
+  expiresAt: string | null;
+}
 
 export function initials(profile: Pick<ChildProfile, 'firstName' | 'lastName'>): string {
   return `${profile.firstName.charAt(0)}${profile.lastName.charAt(0)}`.toUpperCase();

@@ -8,6 +8,8 @@ import {
   ChildForm,
   ChildProfile,
   Diagnosis,
+  InvitationResponse,
+  InvitationStatus,
   SensoryProfile,
   Subscription,
   TrustedContact,
@@ -18,6 +20,7 @@ import {
 export class ProfileApi {
   private readonly http = inject(HttpClient);
   private readonly url = `${API_BASE}/profiles`;
+  private readonly invitationsUrl = `${API_BASE}/invitations`;
 
   listOwned(): Observable<ChildProfile[]> {
     return this.http.get<ChildProfile[]>(this.url);
@@ -81,5 +84,22 @@ export class ProfileApi {
 
   changePlan(plan: Subscription['plan']): Observable<Subscription> {
     return this.http.put<Subscription>(`${API_BASE}/subscriptions/current/plan`, { plan });
+  }
+
+  // --- Invitaciones (US-06) ----------------------------------------------
+
+  /** Listar invitaciones de un perfil por estado (PENDING, ACTIVE, REVOKED, EXPIRED). */
+  listInvitationsByStatus(profileId: number, status: InvitationStatus): Observable<InvitationResponse[]> {
+    return this.http.get<InvitationResponse[]>(`${this.invitationsUrl}/${profileId}/by-status/${status}`);
+  }
+
+  /** Reenviar el correo de invitación con un nuevo token. */
+  resendInvitation(profileId: number, caregiverId: number): Observable<InvitationResponse> {
+    return this.http.post<InvitationResponse>(`${this.invitationsUrl}/${profileId}/${caregiverId}/resend`, {});
+  }
+
+  /** Aceptar invitación mediante token de un solo uso (registro de afiliado). */
+  acceptInvitationByToken(token: string): Observable<{ accountId: number }> {
+    return this.http.post<{ accountId: number }>(`${this.invitationsUrl}/accept`, { token });
   }
 }

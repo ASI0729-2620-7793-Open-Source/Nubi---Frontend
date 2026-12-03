@@ -317,7 +317,15 @@
     "ultimasCrisis": "Últimas crisis",
     "pasos": "{{p0}}/{{p1}} pasos",
     "crearUnReportePara": "Crear un reporte para su terapeuta",
-    "avgDuration": "duran {{p0}} min en promedio"
+    "avgDuration": "duran {{p0}} min en promedio",
+    "reporteDeProgreso": "Reporte de progreso",
+    "reporteUltimos": "Últimos {{p0}} días",
+    "reporteIncluye": "Incluye el estado de ánimo, las experiencias sensoriales, la frecuencia de actividades y la evolución de los registros, en gráficos listos para compartir.",
+    "generandoPdf": "Generando PDF…",
+    "descargarPdf": "Descargar PDF",
+    "compartirPorCorreo": "Compartir por correo",
+    "correoParaCompartir": "¿A qué correo enviamos el reporte?",
+    "reporteEnviado": "Reporte enviado a {{p0}}"
   },
   "routineEditor": {
     "rutinaVisual": "Rutina visual",
@@ -390,7 +398,17 @@
     "yaTienesCuenta": "¿Ya tienes cuenta?",
     "ingresa": "Ingresa",
     "completaTuNombreY": "Completa tu nombre y tu correo.",
-    "laContrasenaDebeTener": "La contraseña debe tener al menos 6 caracteres."
+    "laContrasenaDebeTener": "La contraseña debe tener al menos 6 caracteres.",
+    "paso2De2": "Paso 2 de 2",
+    "eligeTuPlan": "Elige el plan de Nubi",
+    "eligeTuPlanHint": "Empieza gratis y cambia cuando quieras.",
+    "planAMedida": "Se cotiza a medida: escríbenos para contratarlo.",
+    "empezarGratis": "Empezar gratis",
+    "empezarConPlan": "Empezar con este plan",
+    "guardando": "Guardando tu plan…",
+    "masTarde": "Elegir mi plan más tarde",
+    "cambiarDespues": "Podrás cambiar de plan cuando quieras desde Mi plan.",
+    "ventasInstitucionales": "El plan Instituciones se cotiza a medida; contáctanos para contratarlo."
   },
   "sosGuide": {
     "yaSeCalmo": "Ya se calmó",
@@ -511,14 +529,39 @@
     "offline": "No pudimos conectar con Nubi. Si es la primera vez en un rato, el servidor puede tardar un minuto en despertar: inténtalo otra vez.",
     "codes": {
       "iam_credentials_invalid": "El correo o la contraseña no son correctos.",
+      "auth_token_invalid": "Tu sesión expiró. Cierra sesión y vuelve a entrar.",
       "iam_email_duplicated": "Ya existe una cuenta con ese correo.",
       "profile_single_child": "Tu cuenta ya acompaña a un niño. Nubi permite un solo perfil por cuenta.",
-      "routine_steps_limit": "La rutina admite hasta 20 pasos para no saturar al niño."
+      "routine_steps_limit": "La rutina admite hasta 20 pasos para no saturar al niño.",
+      "brevo_not_configured": "El envío de correos no está configurado en el servidor.",
+      "report_pdf_failed": "No se pudo generar el reporte en PDF.",
+      "report_email_failed": "No se pudo enviar el reporte por correo.",
+      "report_pdf_unavailable": "El servicio de PDF no está disponible ahora mismo.",
+      "invitation_notFound": "La invitación no existe o ya fue utilizada.",
+      "invitation_expired": "La invitación ha expirado; pide que te la reenvíen.",
+      "invitation_email_mismatch": "Esta invitación es para otro correo: entra con ese correo para aceptarla."
     }
+  },
+  "affiliateRegistration": {
+    "procesando": "Procesando tu invitación…",
+    "aceptandoInvitacion": "Estamos vinculando tu cuenta al perfil.",
+    "listo": "¡Invitación aceptada!",
+    "cuentaVinculada": "Tu cuenta quedó vinculada al perfil. Ya puedes ver su información.",
+    "ingresar": "Ingresar",
+    "verPerfil": "Ver perfil",
+    "error": "No pudimos aceptar la invitación",
+    "reintentar": "Reintentar",
+    "tokenFaltante": "El enlace no incluye el token de invitación. Usa el enlace completo del correo.",
+    "invitacionAceptada": "Invitación aceptada",
+    "sinSesion": "Inicia sesión para aceptar",
+    "sinSesionHint": "Entra con el correo al que llegó esta invitación (o crea tu cuenta) para vincular tu perfil.",
+    "crearCuenta": "Crear mi cuenta",
+    "cambiarCuenta": "Cambiar de cuenta"
   },
   "titles": {
     "signIn": "Ingresar",
     "signUp": "Crear cuenta",
+    "affiliateRegistration": "Acepta tu invitación",
     "welcome": "Bienvenida",
     "home": "Inicio",
     "routine": "Rutina visual",

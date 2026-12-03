@@ -15,34 +15,90 @@
   </section>
 
   <section class="panel">
-    <form class="form" (ngSubmit)="submit()">
-      <div>
-        <p class="eyebrow">{{ 'signUp.paso1De2' | translate }}</p>
-        <h2>{{ 'common.creaTuCuenta' | translate }}</h2>
-        <p class="muted small">{{ 'signUp.despuesRegistrarasATu' | translate }}</p>
-      </div>
-      <label class="field">
-        <span>{{ 'signUp.tuNombreCompleto' | translate }}</span>
-        <input class="input" name="fullName" autocomplete="name" [(ngModel)]="fullName" required />
-      </label>
-      <label class="field">
-        <span>{{ 'common.correo' | translate }}</span>
-        <input class="input" type="email" name="email" autocomplete="email" [(ngModel)]="email" required />
-      </label>
-      <label class="field">
-        <span>{{ 'common.contrasena' | translate }}</span>
-        <input class="input" type="password" name="password" autocomplete="new-password" [(ngModel)]="password" required />
-        <span class="hint">{{ 'signUp.minimo6Caracteres' | translate }}</span>
-      </label>
+    @if (step() === 1) {
+      <form class="form" (ngSubmit)="submit()">
+        <div>
+          <p class="eyebrow">{{ 'signUp.paso1De2' | translate }}</p>
+          <h2>{{ 'common.creaTuCuenta' | translate }}</h2>
+          <p class="muted small">{{ 'signUp.despuesRegistrarasATu' | translate }}</p>
+        </div>
+        <label class="field">
+          <span>{{ 'signUp.tuNombreCompleto' | translate }}</span>
+          <input class="input" name="fullName" autocomplete="name" [(ngModel)]="fullName" required />
+        </label>
+        <label class="field">
+          <span>{{ 'common.correo' | translate }}</span>
+          <input class="input" type="email" name="email" autocomplete="email" [(ngModel)]="email" required />
+        </label>
+        <label class="field">
+          <span>{{ 'common.contrasena' | translate }}</span>
+          <input class="input" type="password" name="password" autocomplete="new-password" [(ngModel)]="password" required />
+          <span class="hint">{{ 'signUp.minimo6Caracteres' | translate }}</span>
+        </label>
 
-      @if (error()) {
-        <div class="alert"><span class="icon">error</span>{{ error() }}</div>
-      }
+        @if (error()) {
+          <div class="alert"><span class="icon">error</span>{{ error() }}</div>
+        }
 
-      <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">
-        {{ busy() ? ('signUp.creando' | translate) : ('signUp.crearCuenta' | translate) }}
-      </button>
-      <p class="switch-link">{{ 'signUp.yaTienesCuenta' | translate }} <a routerLink="/ingresar">{{ 'signUp.ingresa' | translate }}</a></p>
-    </form>
+        <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">
+          {{ busy() ? ('signUp.creando' | translate) : ('signUp.crearCuenta' | translate) }}
+        </button>
+        <p class="switch-link">{{ 'signUp.yaTienesCuenta' | translate }} <a [routerLink]="['/ingresar']" [queryParams]="{ returnUrl: returnUrl }">{{ 'signUp.ingresa' | translate }}</a></p>
+      </form>
+    } @else {
+      <form class="form" (ngSubmit)="finish()">
+        <div>
+          <p class="eyebrow">{{ 'signUp.paso2De2' | translate }}</p>
+          <h2>{{ 'signUp.eligeTuPlan' | translate }}</h2>
+          <p class="muted small">{{ 'signUp.eligeTuPlanHint' | translate }}</p>
+        </div>
+
+        <div class="plan-options">
+          @for (item of plans; track item.plan) {
+            <label class="plan-option" [class.selected]="plan() === item.plan" [class.off]="!item.buyable">
+              <input
+                type="radio"
+                name="plan"
+                [value]="item.plan"
+                [checked]="plan() === item.plan"
+                [disabled]="!item.buyable"
+                (change)="plan.set(item.plan)"
+              />
+              <span class="plan-option-body">
+                <span class="plan-option-head">
+                  <strong>{{ 'plans.' + item.key + '.name' | translate }}</strong>
+                  @if (item.featured) {
+                    <span class="chip sun">{{ 'plans.featured' | translate }}</span>
+                  }
+                </span>
+                <span class="plan-option-price">{{ 'plans.' + item.key + '.price' | translate }}</span>
+                <span class="plan-option-desc muted small">{{ 'plans.' + item.key + '.description' | translate }}</span>
+                @if (!item.buyable) {
+                  <span class="plan-option-note">{{ 'signUp.planAMedida' | translate }}</span>
+                }
+              </span>
+            </label>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="alert"><span class="icon">error</span>{{ error() }}</div>
+        }
+
+        <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">
+          @if (busy()) {
+            {{ 'signUp.guardando' | translate }}
+          } @else if (plan() === 'FREEMIUM') {
+            {{ 'signUp.empezarGratis' | translate }}
+          } @else {
+            {{ 'signUp.empezarConPlan' | translate }}
+          }
+        </button>
+        <button class="btn btn-ghost btn-block" type="button" (click)="startFree()" [disabled]="busy()">
+          {{ 'signUp.masTarde' | translate }}
+        </button>
+        <p class="hint center">{{ 'signUp.cambiarDespues' | translate }}</p>
+      </form>
+    }
   </section>
 </div>

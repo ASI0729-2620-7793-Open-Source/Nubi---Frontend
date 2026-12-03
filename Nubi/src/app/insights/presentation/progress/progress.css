@@ -77,3 +77,10 @@
 .share {
   margin-top: 18px;
 }
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}

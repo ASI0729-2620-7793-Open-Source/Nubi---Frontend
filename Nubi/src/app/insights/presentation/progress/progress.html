@@ -141,4 +141,21 @@
       </a>
     </section>
   </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="icon">description</span> {{ 'progress.reporteDeProgreso' | translate }}</h2>
+      <span class="muted small">{{ 'progress.reporteUltimos' | translate: { p0: (range()) } }}</span>
+    </div>
+    <p class="muted">{{ 'progress.reporteIncluye' | translate }}</p>
+    <div class="report-actions">
+      <button class="btn btn-primary" type="button" [disabled]="exporting()" (click)="downloadPdf()">
+        <span class="icon">download</span>
+        {{ exporting() ? ('progress.generandoPdf' | translate) : ('progress.descargarPdf' | translate) }}
+      </button>
+      <button class="btn btn-soft" type="button" [disabled]="exporting()" (click)="shareByEmail()">
+        <span class="icon">mail</span> {{ 'progress.compartirPorCorreo' | translate }}
+      </button>
+    </div>
+  </section>
 </div>
